@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Ridgeline Schools Weather Network — Spring Health Report</title>
+  <style>
+    @page { size: A4; margin: 14mm; }
+    * { box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: #1f2937;
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 20px;
+      line-height: 1.45;
+      font-size: 10.5pt;
+    }
+    header {
+      border-bottom: 2px solid #0f766e;
+      padding-bottom: 10px;
+      margin-bottom: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+    h1 { font-size: 16pt; margin: 0; color: #0f172a; }
+    .meta { font-size: 9pt; color: #4b5563; }
+    h2 {
+      font-size: 11.5pt;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #0f766e;
+      margin: 16px 0 8px;
+      border-bottom: 1px solid #e5e7eb;
+      padding-bottom: 3px;
+    }
+    .callout {
+      background: #f0fdfa;
+      border-left: 4px solid #0f766e;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      border-radius: 3px;
+    }
+    .callout strong { color: #0f172a; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 8px 0 14px;
+      font-size: 9.5pt;
+    }
+    th, td {
+      border: 1px solid #d1d5db;
+      padding: 6px 8px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th { background: #f3f4f6; font-weight: 600; color: #111827; }
+    .badge {
+      display: inline-block;
+      padding: 2px 6px;
+      border-radius: 3px;
+      font-size: 8.5pt;
+      font-weight: 600;
+    }
+    .ok { background: #dcfce7; color: #166534; }
+    .fix { background: #fef3c7; color: #92400e; }
+    .warn { background: #fee2e2; color: #991b1b; }
+    ul { margin: 6px 0 10px 18px; padding: 0; }
+    li { margin-bottom: 5px; }
+    footer {
+      margin-top: 14px;
+      padding-top: 8px;
+      border-top: 1px solid #e5e7eb;
+      font-size: 8.5pt;
+      color: #6b7280;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Ridgeline Schools Weather Network</h1>
+      <div class="meta">Spring Data Quality Audit &amp; Technician Dispatch Brief (1 Mar – 11 Apr 2025)</div>
+    </div>
+    <div class="meta">Prepared for Network Coordinator</div>
+  </header>
+
+  <div class="callout">
+    <strong>Bottom Line for Monday:</strong> Seven of eight stations can be included in the spring climate summary once four targeted corrections and five channel exclusions are applied. Send the volunteer technician to <strong>S07 (Riverbend Farm)</strong> next week to calibrate or replace its mismatched wind sensor, which is currently unusable for ongoing spring wind tracking.
+  </div>
+
+  <h2>1. Spring Climate Summary: What Data Is Ready to Use</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Station</th>
+        <th>Overall Status</th>
+        <th>Climate Summary Guidance</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>S01</strong> Saddle Ridge Hut</td>
+        <td><span class="badge ok">Use All</span></td>
+        <td>All channels reliable. Sub-zero temperatures (down to &minus;18.7 &deg;C) and high solar peaks match its 2,913 m ridge elevation—keep as valid alpine weather.</td>
+      </tr>
+      <tr>
+        <td><strong>S02</strong> North Mesa School</td>
+        <td><span class="badge fix">Fix Pressure</span></td>
+        <td>Use temperature, humidity, wind, rain, and sunlight as-is. Subtract <strong>6.5 hPa</strong> from air pressure starting <strong>21 Mar 17:20 UTC</strong> (uncalibrated spare board swap).</td>
+      </tr>
+      <tr>
+        <td><strong>S03</strong> Valley Library</td>
+        <td><span class="badge warn">Exclude Temp Window</span></td>
+        <td>Exclude temperature between <strong>18 Mar 06:00 and 21 Mar 14:00 UTC</strong> (sensor frozen at 6.5 &deg;C) plus four single-interval spikes (&minus;40 &deg;C / 85 &deg;C). All other channels are good.</td>
+      </tr>
+      <tr>
+        <td><strong>S04</strong> Foothills Garden</td>
+        <td><span class="badge warn">Exclude Early Rain</span></td>
+        <td>Exclude rainfall through <strong>2 Apr 16:30 UTC</strong> (funnel clogged with leaves/nest, dumping 33.4 mm when cleared); rainfall after 16:40 UTC and all other channels are valid.</td>
+      </tr>
+      <tr>
+        <td><strong>S05</strong> Eastside Rec Centre</td>
+        <td><span class="badge fix">Fix Map + Exclude RH</span></td>
+        <td>Update station map coordinates to GPS (<strong>39.7539&deg; N, &minus;104.8957&deg; W</strong>; listed 20.4 km too far south). Exclude humidity from <strong>7 Mar 12:00 to 11 Mar 00:00 UTC</strong> (stuck at 100–105%).</td>
+      </tr>
+      <tr>
+        <td><strong>S06</strong> South Hills Fire</td>
+        <td><span class="badge fix">Shift Clock +6h</span></td>
+        <td>All sensors are healthy, but the logger clock jumped 6 hours behind UTC after the 24 Mar battery swap. Add <strong>+6 hours</strong> to timestamps from row 3410 onward.</td>
+      </tr>
+      <tr>
+        <td><strong>S07</strong> Riverbend Farm</td>
+        <td><span class="badge warn">Exclude Late Wind</span></td>
+        <td>All channels good through 26 Mar. Exclude wind speed from <strong>26 Mar 15:40 UTC onward</strong> (replacement anemometer under-reads wind speed by ~75%).</td>
+      </tr>
+      <tr>
+        <td><strong>S08</strong> Plains Grange Hall</td>
+        <td><span class="badge warn">Drop Duplicate Day</span></td>
+        <td>Remove the repeated <strong>5 Apr</strong> 24-hour block appended at the end of the file, and leave the <strong>16–18 Mar</strong> SIM outage as missing rather than zero-filling.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>2. Next Week’s Technician Visit (1 Hour, 1 Station)</h2>
+  <ul>
+    <li><strong>Primary Recommendation — S07 (Riverbend Farm):</strong> On 26 Mar, a cracked anemometer was replaced with a different brand that under-reports wind speed roughly fourfold. Unlike S02’s pressure offset (which is a clean constant shift fixable in software) or S04’s rain funnel (already cleared on 2 Apr), S07 is actively losing wind data every day until the sensor pulse factor is configured or matched hardware is fitted.</li>
+    <li><strong>Runner-Up — S02 (North Mesa School):</strong> Needs barometer calibration after the 21 Mar board swap, but because the offset (+6.5 hPa) is steady and easy to correct mathematically, fixing live wind loss at S07 has higher priority.</li>
+    <li><strong>Quick Remote Admin Fix (No Travel Needed):</strong> Update S05’s latitude in the station registry (<code>stations.csv</code>) and push a clock/timezone sync check to S06.</li>
+  </ul>
+
+  <footer>
+    Audit based on 10-minute logger records, hourly GPS NMEA logs, and volunteer maintenance notes (1 Mar – 11 Apr 2025).
+  </footer>
+</body>
+</html>
