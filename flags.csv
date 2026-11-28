@@ -1,0 +1,17 @@
+station_id,channel,start_utc,end_utc,issue,action,note
+S01,pressure_hpa,2025-03-01 19:30,2025-04-11 23:50,uncalibrated pressure step offset,correct,Station pressure jumps by +2.1 hPa at 2025-03-01 19:30 relative to the elevation-adjusted network median; subtract +2.1 hPa from readings starting 2025-03-01 19:30.
+S01,temp_c,2025-03-08 06:10,2025-04-06 13:00,high-altitude cold snap (valid),keep,Minimum temperature of -18.7 C matches expected ~6.5 C/km lapse rate for 2913 m elevation and tracks synchronous cooling at lower stations.
+S02,pressure_hpa,2025-03-21 17:20,2025-04-11 23:50,uncalibrated pressure step offset,correct,Station pressure jumps by +6.5 hPa at 2025-03-21 17:20 relative to the elevation-adjusted network median; subtract +6.5 hPa from readings starting 2025-03-21 17:20.
+S03,temp_c,2025-03-05 14:20,2025-03-05 14:20,out-of-range temperature spike,exclude,Single reading of -40.0 C violates physical bounds while network median is -4.1 C.
+S03,temp_c,2025-03-12 03:40,2025-03-12 03:40,out-of-range temperature spike,exclude,Single reading of 85.0 C violates physical bounds while network median is 8.2 C.
+S03,temp_c,2025-03-18 06:00,2025-03-21 14:00,stuck temperature sensor,exclude,temp_c remains frozen at 6.5 C across 481 consecutive intervals (80.2 hours) despite normal diurnal cycles elsewhere.
+S03,temp_c,2025-04-02 22:10,2025-04-02 22:10,out-of-range temperature spike,exclude,Single reading of -40.0 C violates physical bounds while network median is 8.1 C.
+S03,temp_c,2025-04-08 09:50,2025-04-08 09:50,out-of-range temperature spike,exclude,Single reading of 85.0 C violates physical bounds while network median is 2.4 C.
+S04,rain_mm,2025-03-01 00:00,2025-04-02 16:30,clogged rain gauge and debris dump,exclude,Station recorded only 21.2 mm before dumping 33.4 mm across 2025-04-02 16:10 to 2025-04-02 16:30 during dry network weather (funnel blockage cleared).
+S05,metadata,2025-03-01 00:00,2025-04-11 23:50,station coordinates mismatch GPS,correct,"stations.csv lists (39.5700, -104.8957) but 983 valid GPS fixes locate the station 20.4 km away at (39.7540, -104.8957); replace metadata coordinates with median GPS fix."
+S05,rh_pct,2025-03-07 12:00,2025-03-11 00:00,saturated/stuck humidity sensor,exclude,rh_pct reaches 105.0% (>100% physical limit) and stays pinned near 100% during daytime irradiance up to 832 W/m2.
+S06,all,2025-03-24 10:10,2025-04-11 17:50,logger clock shifted -360 min,correct,GPS $GPRMC timestamps show the logger clock shifted by -360 minutes after reboot (true UTC 2025-03-24 17:00); add +6 hours to logger timestamps from row 3409 onward.
+S06,pressure_hpa,2025-03-25 12:20,2025-04-11 17:50,uncalibrated pressure step offset,correct,Station pressure jumps by +0.0 hPa at 2025-03-25 12:20 relative to the elevation-adjusted network median; subtract +0.0 hPa from readings starting 2025-03-25 12:20.
+S07,wind_kmh,2025-03-17 01:10,2025-04-11 23:50,anemometer under-reading after swap,exclude,Mean wind speed drops from 1.10x to 0.63x of network median from 2025-03-17 01:10 onward (uncalibrated replacement sensor; scaling factor ~1.74x uncertain without bench test).
+S08,all,2025-03-16 14:00,2025-03-18 01:30,missing telemetry gap,exclude,Logger telemetry is absent for 35.7 hours between 2025-03-16 13:50 and 2025-03-18 01:40; treat interval as missing.
+S08,all,2025-04-05 00:00,2025-04-05 23:50,duplicate day appended,exclude,24-hour block (144 rows) from 2025-04-05 00:00 to 2025-04-05 23:50 is duplicated at the end of the file; drop duplicate rows keeping first occurrence.
